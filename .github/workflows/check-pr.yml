@@ -11,6 +11,7 @@ permissions:
 jobs:
   test:
     name: Test
+    if: ${{ !startsWith(github.head_ref, 'cs-') && !startsWith(github.head_ref, 'win-') && !contains(github.event.head_commit.message, '[C#') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

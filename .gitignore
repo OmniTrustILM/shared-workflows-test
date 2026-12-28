@@ -3,3 +3,6 @@
 /web/coverage/
 /web/node_modules/
 /sonar-input.txt
+bin/
+obj/
+coverage/
