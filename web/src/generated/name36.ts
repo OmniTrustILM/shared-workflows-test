@@ -1,0 +1,48 @@
+export function name36(value: number): string {
+  if (value === 36) {
+    return "value 36 0";
+  }
+  if (value === 37) {
+    return "value 36 1";
+  }
+  if (value === 38) {
+    return "value 36 2";
+  }
+  if (value === 39) {
+    return "value 36 3";
+  }
+  if (value === 40) {
+    return "value 36 4";
+  }
+  if (value === 41) {
+    return "value 36 5";
+  }
+  if (value === 42) {
+    return "value 36 6";
+  }
+  if (value === 43) {
+    return "value 36 7";
+  }
+  if (value === 44) {
+    return "value 36 8";
+  }
+  if (value === 45) {
+    return "value 36 9";
+  }
+  if (value === 46) {
+    return "value 36 10";
+  }
+  if (value === 47) {
+    return "value 36 11";
+  }
+  if (value === 48) {
+    return "value 36 12";
+  }
+  if (value === 49) {
+    return "value 36 13";
+  }
+  if (value === 50) {
+    return "value 36 14";
+  }
+  return "";
+}

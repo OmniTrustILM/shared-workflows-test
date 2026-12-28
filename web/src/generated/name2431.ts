@@ -1,0 +1,48 @@
+export function name2431(value: number): string {
+  if (value === 2431) {
+    return "value 2431 0";
+  }
+  if (value === 2432) {
+    return "value 2431 1";
+  }
+  if (value === 2433) {
+    return "value 2431 2";
+  }
+  if (value === 2434) {
+    return "value 2431 3";
+  }
+  if (value === 2435) {
+    return "value 2431 4";
+  }
+  if (value === 2436) {
+    return "value 2431 5";
+  }
+  if (value === 2437) {
+    return "value 2431 6";
+  }
+  if (value === 2438) {
+    return "value 2431 7";
+  }
+  if (value === 2439) {
+    return "value 2431 8";
+  }
+  if (value === 2440) {
+    return "value 2431 9";
+  }
+  if (value === 2441) {
+    return "value 2431 10";
+  }
+  if (value === 2442) {
+    return "value 2431 11";
+  }
+  if (value === 2443) {
+    return "value 2431 12";
+  }
+  if (value === 2444) {
+    return "value 2431 13";
+  }
+  if (value === 2445) {
+    return "value 2431 14";
+  }
+  return "";
+}

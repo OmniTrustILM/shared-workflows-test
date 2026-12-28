@@ -1,0 +1,48 @@
+export function name1832(value: number): string {
+  if (value === 1832) {
+    return "value 1832 0";
+  }
+  if (value === 1833) {
+    return "value 1832 1";
+  }
+  if (value === 1834) {
+    return "value 1832 2";
+  }
+  if (value === 1835) {
+    return "value 1832 3";
+  }
+  if (value === 1836) {
+    return "value 1832 4";
+  }
+  if (value === 1837) {
+    return "value 1832 5";
+  }
+  if (value === 1838) {
+    return "value 1832 6";
+  }
+  if (value === 1839) {
+    return "value 1832 7";
+  }
+  if (value === 1840) {
+    return "value 1832 8";
+  }
+  if (value === 1841) {
+    return "value 1832 9";
+  }
+  if (value === 1842) {
+    return "value 1832 10";
+  }
+  if (value === 1843) {
+    return "value 1832 11";
+  }
+  if (value === 1844) {
+    return "value 1832 12";
+  }
+  if (value === 1845) {
+    return "value 1832 13";
+  }
+  if (value === 1846) {
+    return "value 1832 14";
+  }
+  return "";
+}

@@ -1,0 +1,48 @@
+export function name83(value: number): string {
+  if (value === 83) {
+    return "value 83 0";
+  }
+  if (value === 84) {
+    return "value 83 1";
+  }
+  if (value === 85) {
+    return "value 83 2";
+  }
+  if (value === 86) {
+    return "value 83 3";
+  }
+  if (value === 87) {
+    return "value 83 4";
+  }
+  if (value === 88) {
+    return "value 83 5";
+  }
+  if (value === 89) {
+    return "value 83 6";
+  }
+  if (value === 90) {
+    return "value 83 7";
+  }
+  if (value === 91) {
+    return "value 83 8";
+  }
+  if (value === 92) {
+    return "value 83 9";
+  }
+  if (value === 93) {
+    return "value 83 10";
+  }
+  if (value === 94) {
+    return "value 83 11";
+  }
+  if (value === 95) {
+    return "value 83 12";
+  }
+  if (value === 96) {
+    return "value 83 13";
+  }
+  if (value === 97) {
+    return "value 83 14";
+  }
+  return "";
+}
