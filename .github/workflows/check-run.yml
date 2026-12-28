@@ -1,0 +1,26 @@
+name: Check run sample
+
+on:
+  push:
+    branches: [check-run]
+
+permissions: {}
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      checks: write
+    steps:
+      - name: Show a running check for two minutes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          id="$(gh api "repos/$GITHUB_REPOSITORY/check-runs" -f name="Sample analysis" -f head_sha="$GITHUB_SHA" \
+            -f status=in_progress -f details_url="$RUN_URL" -f 'output[title]=The analysis is running' \
+            -f "output[summary]=[Steps and log]($RUN_URL)" --jq .id)"
+          sleep 120
+          gh api "repos/$GITHUB_REPOSITORY/check-runs/$id" --method PATCH -f status=completed -f conclusion=success \
+            -f 'output[title]=Analysed' -f "output[summary]=[Steps and log]($RUN_URL)" --jq .html_url
