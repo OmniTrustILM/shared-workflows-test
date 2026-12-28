@@ -28,11 +28,6 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "24"
-          package-manager-cache: false
-
       - name: Test Go
         working-directory: go
         run: go test -coverprofile=coverage.out ./...
@@ -40,6 +35,31 @@ jobs:
       - name: Test Java
         working-directory: java
         run: mvn --batch-mode --no-transfer-progress test
+
+      - name: Hand over the analysis inputs
+        uses: OmniTrustILM/.github/.github/actions/sonar-inputs@feature/sonar-shared-workflow
+        with:
+          name: sonar-input-backend
+          paths: |
+            go/coverage.out
+            java/target/classes
+            java/target/test-classes
+            java/target/dependency/*.jar
+            java/target/site/jacoco/jacoco.xml
+
+  web:
+    name: Test web
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
 
       # Starts in the repository root, so the report names the files by their path from there.
       - name: Test TypeScript
@@ -53,10 +73,6 @@ jobs:
       - name: Hand over the analysis inputs
         uses: OmniTrustILM/.github/.github/actions/sonar-inputs@feature/sonar-shared-workflow
         with:
+          name: sonar-input-web
           paths: |
-            go/coverage.out
-            java/target/classes
-            java/target/test-classes
-            java/target/dependency/*.jar
-            java/target/site/jacoco/jacoco.xml
             web/coverage/lcov.info
