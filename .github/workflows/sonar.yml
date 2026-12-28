@@ -13,10 +13,11 @@ jobs:
     uses: OmniTrustILM/.github/.github/workflows/sonar.yml@feature/sonar-shared-workflow
     permissions:
       actions: read # download the handed-over files
-      checks: write # show the analysis on the pull request
       contents: read
       pull-requests: read # find the pull request
     with:
       java-version: "21"
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_GH_APP_ID: ${{ secrets.SONAR_GH_APP_ID }}
+      SONAR_GH_APP_PRIVATE_KEY: ${{ secrets.SONAR_GH_APP_PRIVATE_KEY }}
