@@ -2,10 +2,14 @@ apiVersion: v2
 name: shared-workflows-test
 description: Sample chart that tests the shared chart workflows. Not for use
 type: application
-version: 0.1.0-develop
+version: 0.1.0
 appVersion: 0.1.0
 home: https://github.com/OmniTrustILM/shared-workflows-test
 maintainers:
   - name: OmniTrustILM
     email: ilm@omnitrust.com
     url: https://github.com/OmniTrustILM/shared-workflows-test
+dependencies:
+  - name: x509-compliance-provider
+    version: 1.4.0-develop
+    repository: oci://hub.omnitrustregistry.com/ilm-helm

@@ -1,0 +1,6 @@
+dependencies:
+- name: x509-compliance-provider
+  repository: oci://hub.omnitrustregistry.com/ilm-helm
+  version: 1.4.0-develop
+digest: sha256:a63cc64e745b5752041b99180e9f8c5b891fbbf985b6b9e0b7c55334775359e7
+generated: "2026-12-28T18:49:11.737374+01:00"
