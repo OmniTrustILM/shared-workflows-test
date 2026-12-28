@@ -33,6 +33,9 @@ jobs:
           node-version: "24"
           package-manager-cache: false
 
+      - name: Pass from the second attempt on
+        run: test "$GITHUB_RUN_ATTEMPT" -gt 1
+
       - name: Test Go
         working-directory: go
         run: go test -coverprofile=coverage.out ./...
