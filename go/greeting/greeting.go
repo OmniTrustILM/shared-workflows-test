@@ -8,3 +8,6 @@ func For(name string) string {
 	}
 	return "Hello, " + name
 }
+
+// Again repeats a text.
+func Again(text string) string { return text + text }

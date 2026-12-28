@@ -9,3 +9,9 @@ func TestFor(t *testing.T) {
 		}
 	}
 }
+
+func TestAgain(t *testing.T) {
+	if Again("a") != "aa" {
+		t.Fail()
+	}
+}
