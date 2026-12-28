@@ -51,7 +51,7 @@ jobs:
             "web/test/*.test.ts"
 
       - name: Make the file
-        run: mkdir -p out && cp README.md out/README.md && echo handover > out/sonar-input.txt
+        run: mkdir -p out && cp README.md out/README.md && echo 1 > out/sonar-input.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sonar-input
