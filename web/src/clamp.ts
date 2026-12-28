@@ -5,3 +5,8 @@ export function clamp(value: number, low: number, high: number): number {
   }
   return value > high ? high : value;
 }
+
+/** Tells whether the value is within the bounds. */
+export function within(value: number, low: number, high: number): boolean {
+  return clamp(value, low, high) === value;
+}
