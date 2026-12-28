@@ -19,4 +19,9 @@ public class Calculator
         catch (System.OverflowException) { }
         return 0;
     }
+
+    public static int Twice(int a)
+    {
+        return a + a;
+    }
 }
