@@ -19,4 +19,9 @@ public class Calculator
         catch (System.OverflowException) { }
         return 0;
     }
+
+    public static int Triple(int value)
+    {
+        return value * 3;
+    }
 }

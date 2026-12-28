@@ -14,4 +14,7 @@ public class CalculatorTests
     [InlineData(4, 8)]
     [InlineData(int.MaxValue, 0)]
     public void Doubles(int value, int expected) => Assert.Equal(expected, new Calculator().Untested(value));
+
+    [Fact]
+    public void Triples() => Assert.Equal(6, Calculator.Triple(2));
 }
