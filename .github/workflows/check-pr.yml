@@ -50,13 +50,3 @@ jobs:
             --test-reporter=lcov --test-reporter-destination=web/coverage/lcov.info \
             "web/test/*.test.ts"
 
-      - name: Hand over the analysis inputs
-        uses: OmniTrustILM/.github/.github/actions/sonar-inputs@feature/sonar-shared-workflow
-        with:
-          paths: |
-            go/coverage.out
-            java/target/classes
-            java/target/test-classes
-            java/target/dependency/*.jar
-            java/target/site/jacoco/jacoco.xml
-            web/coverage/lcov.info
