@@ -1,0 +1,32 @@
+name: Charts
+
+on:
+  pull_request:
+    paths: ["charts/**", ".github/workflows/charts.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    if: github.event_name == 'pull_request'
+    uses: OmniTrustILM/.github/.github/workflows/charts-test.yml@feature/charts-develop-dependencies
+    with:
+      chart-dirs: charts
+      install: false
+
+  publish:
+    name: Publish
+    if: github.event_name == 'workflow_dispatch'
+    uses: OmniTrustILM/.github/.github/workflows/charts-publish.yml@feature/charts-develop-dependencies
+    with:
+      chart-dirs: charts
+      umbrella-chart: charts/shared-workflows-test
+      publish-umbrella: true
+    secrets:
+      HELM_USERNAME: ${{ secrets.CONTAINER_REGISTRY_USERNAME }}
+      HELM_PASSWORD: ${{ secrets.CONTAINER_REGISTRY_PASSWORD }}
+      COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+      COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
