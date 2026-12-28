@@ -52,7 +52,7 @@ jobs:
             "web/test/*.test.ts"
 
       - name: Hand over the analysis inputs
-        uses: OmniTrustILM/.github/.github/actions/sonar-inputs@feature/sonar-shared-workflow
+        uses: OmniTrustILM/.github/.github/actions/sonar-inputs@main
         with:
           paths: |
             go/coverage.out
