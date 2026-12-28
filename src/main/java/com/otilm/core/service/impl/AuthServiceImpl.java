@@ -1,0 +1,143 @@
+package com.otilm.core.service.impl;
+
+import com.otilm.api.exception.NotFoundException;
+import com.otilm.api.model.client.auth.UpdateUserRequestDto;
+import com.otilm.api.model.core.auth.AuthResourceDto;
+import com.otilm.api.model.core.auth.Resource;
+import com.otilm.api.model.core.auth.ResourceActionsDto;
+import com.otilm.api.model.core.auth.ResourcePermissionsDto;
+import com.otilm.api.model.core.auth.UserDetailDto;
+import com.otilm.api.model.core.auth.UserProfileDetailDto;
+import com.otilm.api.model.core.auth.UserProfileDto;
+import com.otilm.api.model.core.auth.UserProfilePermissionsDto;
+import com.otilm.core.auth.ContextRefreshListener;
+import com.otilm.core.model.auth.ResourceAction;
+import com.otilm.core.model.auth.ResourceSyncRequestDto;
+import com.otilm.core.security.authn.client.ResourceApiClient;
+import com.otilm.core.security.authn.client.UserManagementApiClient;
+import com.otilm.core.security.authz.AnyPrincipalEndpoint;
+import com.otilm.core.security.authz.ResourceListingRule;
+import com.otilm.core.security.authz.SelfPrincipalEndpoint;
+import com.otilm.core.service.AuthExternalService;
+import com.otilm.core.service.UserManagementInternalService;
+import com.otilm.core.util.AuthHelper;
+import java.security.cert.CertificateException;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@Transactional
+public class AuthServiceImpl implements AuthExternalService {
+
+    private UserManagementApiClient userManagementApiClient;
+    private ResourceApiClient resourceApiClient;
+    private UserManagementInternalService userManagementService;
+
+    private ContextRefreshListener contextRefreshListener;
+    private ResourceListingRule resourceListingRule;
+
+    @Autowired
+    public void setUserManagementApiClient(UserManagementApiClient userManagementApiClient) {
+        this.userManagementApiClient = userManagementApiClient;
+    }
+
+    @Autowired
+    public void setResourceApiClient(ResourceApiClient resourceApiClient) {
+        this.resourceApiClient = resourceApiClient;
+    }
+
+    @Autowired
+    public void setUserManagementInternalService(UserManagementInternalService userManagementService) {
+        this.userManagementService = userManagementService;
+    }
+
+    @Autowired
+    public void setResourceListingRule(ResourceListingRule resourceListingRule) {
+        this.resourceListingRule = resourceListingRule;
+    }
+
+    @Autowired
+    public void setResourceListener(ContextRefreshListener contextRefreshListener) {
+        this.contextRefreshListener = contextRefreshListener;
+    }
+
+    @Override
+    @SelfPrincipalEndpoint
+    public UserProfileDetailDto getAuthProfile() {
+        UserProfileDto userProfileDto = AuthHelper.getUserProfile();
+        UserDetailDto userDetailDto = userManagementApiClient.getUserDetail(userProfileDto.getUser().getUuid());
+
+        // load listing permissions
+        return new UserProfileDetailDto(userDetailDto, new UserProfilePermissionsDto(
+                resourceListingRule.allowedListings(userProfileDto), getAllowedResourceActions(userProfileDto)));
+    }
+
+    @Override
+    @AnyPrincipalEndpoint
+    public List<AuthResourceDto> getAuthResources() {
+        return resourceApiClient.getAuthResources();
+    }
+
+    @Override
+    @SelfPrincipalEndpoint
+    public UserDetailDto updateUserProfile(UpdateUserRequestDto request)
+            throws NotFoundException, CertificateException {
+        UserProfileDto userProfileDto = AuthHelper.getUserProfile();
+        UserDetailDto detail = userManagementApiClient.getUserDetail(userProfileDto.getUser().getUuid());
+        return userManagementService.updateUserInternal(detail, request);
+    }
+
+    /** See {@link UserProfilePermissionsDto#getAllowedActions()} for the contract this computes. */
+    private List<ResourceActionsDto> getAllowedResourceActions(UserProfileDto userProfileDto) {
+        boolean allowAllResources = Boolean.TRUE.equals(userProfileDto.getPermissions().getAllowAllResources());
+        Map<Resource, ResourcePermissionsDto> mappedUserPermissions = allowAllResources
+                ? Map.of()
+                : ResourceListingRule.mapPermissionsByResource(userProfileDto);
+
+        List<ResourceActionsDto> allowedActions = new ArrayList<>();
+        for (ResourceSyncRequestDto syncResource : contextRefreshListener.getResources()) {
+            Resource resource = Resource.findByCode(syncResource.getName().getCode());
+            ResourcePermissionsDto resourcePermissions = mappedUserPermissions.get(resource);
+            // Filtered out of the catalogue rather than mapped out of the grant: the authorization service may hold an
+            // action code this build no longer declares, and findByCode throws on one, which would fail the whole
+            // profile request over a permission the caller does not even need.
+            List<ResourceAction> actions = syncResource
+                    .getActions()
+                    .stream()
+                    .filter(actionCode -> isActionGranted(actionCode, allowAllResources, resourcePermissions))
+                    .map(ResourceAction::findByCode)
+                    // ANY reaches the catalogue from the annotations but is skipped by the auth service at sync, so a
+                    // grant on it cannot exist. NONE is not skipped and would be stored as a real action; it only
+                    // stays out of the catalogue because every annotated endpoint passes an explicit action rather
+                    // than leaving the NONE default in place.
+                    .filter(action -> action.getAccessType() != ResourceAction.AccessType.NOT_GRANTABLE)
+                    .sorted(Comparator.comparing(ResourceAction::getCode))
+                    .toList();
+
+            if (!actions.isEmpty()) {
+                allowedActions.add(new ResourceActionsDto(resource, actions));
+            }
+        }
+        return allowedActions.stream().sorted(Comparator.comparing(entry -> entry.getResource().getCode())).toList();
+    }
+
+    private static boolean isActionGranted(String actionCode, boolean allowAllResources,
+            ResourcePermissionsDto resourcePermissions) {
+        if (allowAllResources) {
+            return true;
+        }
+        if (resourcePermissions == null) {
+            return false;
+        }
+        if (Boolean.TRUE.equals(resourcePermissions.getAllowAllActions())) {
+            return true;
+        }
+        return resourcePermissions.getActions() != null && resourcePermissions.getActions().contains(actionCode);
+    }
+
+}
