@@ -15,9 +15,9 @@ jobs:
       actions: read # download the handed-over files
       contents: read
       pull-requests: read # find the pull request
-      id-token: write # get a token of SonarCloud
     with:
       java-version: "21"
     secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       SONAR_GH_APP_ID: ${{ secrets.SONAR_GH_APP_ID }}
       SONAR_GH_APP_PRIVATE_KEY: ${{ secrets.SONAR_GH_APP_PRIVATE_KEY }}

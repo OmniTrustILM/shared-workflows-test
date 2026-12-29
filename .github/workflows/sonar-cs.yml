@@ -15,7 +15,6 @@ jobs:
       actions: read # download the handed-over files
       contents: read
       pull-requests: read # find the pull request
-      id-token: write # get a token of SonarCloud
     with:
       scanner: dotnet
       project-key: OmniTrustILM_shared-workflows-test
