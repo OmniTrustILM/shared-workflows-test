@@ -10,7 +10,7 @@ permissions: {}
 
 jobs:
   sonar:
-    uses: OmniTrustILM/.github/.github/workflows/sonar.yml@feature/sonar-secretless
+    uses: OmniTrustILM/.github/.github/workflows/sonar.yml@main
     permissions:
       actions: read # download the handed-over files
       contents: read
@@ -20,5 +20,6 @@ jobs:
       project-key: OmniTrustILM_shared-workflows-test
       dotnet-version: 10.0.x
     secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       SONAR_GH_APP_ID: ${{ secrets.SONAR_GH_APP_ID }}
       SONAR_GH_APP_PRIVATE_KEY: ${{ secrets.SONAR_GH_APP_PRIVATE_KEY }}
