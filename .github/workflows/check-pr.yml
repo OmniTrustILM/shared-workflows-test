@@ -61,3 +61,6 @@ jobs:
             java/target/dependency/*.jar
             java/target/site/jacoco/jacoco.xml
             web/coverage/lcov.info
+
+      - name: Fail
+        run: exit 1
