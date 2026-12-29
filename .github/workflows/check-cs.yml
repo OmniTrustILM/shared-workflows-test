@@ -30,3 +30,9 @@ jobs:
         uses: OmniTrustILM/.github/.github/actions/sonar-inputs@main
         with:
           paths: coverage/**/coverage.opencover.xml
+
+  pin:
+    name: Pin
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1
