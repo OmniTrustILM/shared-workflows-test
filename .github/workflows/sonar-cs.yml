@@ -10,7 +10,7 @@ permissions: {}
 
 jobs:
   sonar:
-    uses: ./.github/workflows/shared.yml
+    uses: OmniTrustILM/.github/.github/workflows/sonar.yml@main
     permissions:
       actions: read # download the handed-over files
       contents: read
